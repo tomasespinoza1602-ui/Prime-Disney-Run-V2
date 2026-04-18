@@ -1,13 +1,13 @@
 import { Hotel, Trophy, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useState, useEffect } from 'react';
-import roomImg from '../assets/habitacion.png';
-import hotelImg from '../assets/hotel.png';
-import poolImg from '../assets/piscina_hotel.png';
-import kickoffImg from '../assets/2025-runDisney-Kickoff-12-647x1024.webp';
-import marathonVibeImg from '../assets/walt-disney-marathon.jpg';
-
-const hotelImages = [hotelImg, roomImg, poolImg, kickoffImg, marathonVibeImg];
+const hotelImages = [
+  '/assets/hotel.png',
+  '/assets/habitacion.png',
+  '/assets/piscina_hotel.png',
+  '/assets/2025-runDisney-Kickoff-12-647x1024.webp',
+  '/assets/walt-disney-marathon.jpg'
+];
 
 export default function PackageDetails() {
   const [currentImage, setCurrentImage] = useState(0);

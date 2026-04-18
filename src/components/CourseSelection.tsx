@@ -1,11 +1,4 @@
 import { motion } from 'motion/react';
-import plutoImg from '../assets/Disney_5k_2.png';
-import chipDaleImg from '../assets/Disney_10k.png';
-import halfImg from '../assets/Disney_half_marathon.png';
-import marathonImg from '../assets/alt_disney_marathon.png';
-import goofyImg from '../assets/Goofy_challenge.png';
-import dopeyImg from '../assets/Dopey_challenge_Disney_run.png';
-
 const races = [
   {
     id: 'pluto',
@@ -13,7 +6,7 @@ const races = [
     date: "7 de Enero, 2027",
     distance: "5 Kilómetros • Diversión Familiar",
     description: "Únete al fiel amigo de Mickey para una carrera por Epcot. Pura energía para toda la familia.",
-    image: plutoImg,
+    image: '/assets/Disney_5k_2.png',
     color: "text-secondary"
   },
   {
@@ -22,7 +15,7 @@ const races = [
     date: "8 de Enero, 2027",
     distance: "10 Kilómetros • Dúo Dinámico",
     description: "Doble diversión y doble travesura. Un recorrido escénico a través de los estudios con nuestra pareja de ardillas favorita.",
-    image: chipDaleImg,
+    image: '/assets/Disney_10k.png',
     color: "text-primary"
   },
   {
@@ -31,7 +24,7 @@ const races = [
     date: "9 de Enero, 2027",
     distance: "21 Kilómetros • Camino Real",
     description: "Una carrera majestuosa organizada por Donald y Daisy. Cruza por el Castillo de Cenicienta en esta travesía clásica.",
-    image: halfImg,
+    image: '/assets/Disney_half_marathon.png',
     color: "text-secondary"
   },
   {
@@ -40,7 +33,7 @@ const races = [
     date: "10 de Enero, 2027",
     distance: "42 Kilómetros • El Clásico",
     description: "El evento principal con Mickey y Minnie. 42 km a través de los cuatro parques en la carrera más mágica del mundo.",
-    image: marathonImg,
+    image: '/assets/alt_disney_marathon.png',
     color: "text-primary"
   },
   {
@@ -49,7 +42,7 @@ const races = [
     date: "9 y 10 de Enero, 2027",
     distance: "63.2 Kilómetros • Doble Diversión",
     description: "Vuélvete un poco loco. Completa el medio maratón y el maratón en días consecutivos para obtener este prestigioso honor.",
-    image: goofyImg,
+    image: '/assets/Goofy_challenge.png',
     color: "text-secondary"
   },
   {
@@ -58,7 +51,7 @@ const races = [
     date: "7 al 10 de Enero, 2027",
     distance: "78.2 Kilómetros • Estatus Platino",
     description: "El pináculo de runDisney. Cuatro días, seis medallas y una vida de orgullo organizada por el propio Dopey.",
-    image: dopeyImg,
+    image: '/assets/Dopey_challenge_Disney_run.png',
     color: "text-primary",
     ultimate: true
   }

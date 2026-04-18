@@ -1,7 +1,6 @@
 import { motion } from 'motion/react';
-import heroImg from '../assets/portada_disney_run.jpg';
-
 export default function Hero() {
+  const heroImg = '/assets/portada_disney_run.jpg';
   return (
     <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
       <div className="absolute inset-0 z-0">

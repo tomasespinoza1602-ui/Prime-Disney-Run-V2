@@ -1,69 +1,62 @@
-import express from "express";
 import { GoogleGenAI } from "@google/genai";
-import dotenv from "dotenv";
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-dotenv.config();
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
 
-const app = express();
-app.use(express.json());
+  const { runners, nonRunners, travelers } = req.body;
 
-// API route for quotes
-app.post("/api/quote", async (req, res) => {
-  const { name, email, phone, country, city, runnersCount, companionsCount, rooms, nights, people, checkIn, checkOut } = req.body;
-  console.log(`Quote requested for ${name} (${email})`);
-  
-  let quoteText = "Tu cotización está siendo procesada. Un curador te contactará pronto.";
-  
-  const raceSummary = (people || []).map((p: any, i: number) => 
-    `Persona ${i + 1} (${p.type === 'runner' ? 'Corredor' : 'Acompañante'}): ${p.type === 'runner' ? (p.races || []).join(", ") : 'Seguimiento y apoyo'}`
-  ).join("\n");
-
+  let aiQuote = "";
   const apiKey = process.env.GEMINI_API_KEY;
   if (apiKey) {
     try {
-      const ai = new GoogleGenAI(apiKey);
-      const model = ai.getGenerativeModel({ model: "gemini-1.5-flash" });
+      const ai = new GoogleGenAI({ apiKey });
       
       const prompt = `
         Eres un curador de viajes de lujo para "Disney Run | Prime Experience 2027". Genera una COTIZACIÓN mágica y profesional en ESPAÑOL.
         
         Datos:
-        Nombre: ${name}
-        Email: ${email}
-        Teléfono: ${phone}
-        Grupo: ${runnersCount} corredores, ${companionsCount} acompañantes.
-        Estancia: ${nights} noches (${checkIn} al ${checkOut}).
-        Habitaciones: ${rooms}.
-        Participantes: ${raceSummary}
+        Corredores: ${runners}
+        Acompañantes: ${nonRunners}
+        Detalle: ${travelers.map((p: any, i: number) => 
+          `Persona ${i + 1} (${p.type === 'runner' ? 'Corredor' : 'Acompañante'}): ${p.type === 'runner' ? (p.races || []).join(", ") : 'Seguimiento y apoyo'}`
+        ).join("\n")}
         
-        Instrucciones:
-        1. Di hola de forma mágica.
-        2. Menciona el Disney's Grand Floridian Resort & Spa.
-        3. Dale un valor total aproximado (Base $800 + $400/noche/hab + Carreras: 5K $132, 10K $183, Half $264, Marathon $266, Goofy $520, Dopey $810).
-        4. Solo texto plano, sin markdown. Máximo 250 palabras.
+        Incluye:
+        1. Saludo cálido y temático.
+        2. Desglose de lo seleccionado.
+        3. Beneficios de hospedarse en el Grand Floridian durante el evento.
+        4. Un mensaje motivador.
+        5. Firma: Equipo Prime Experience.
       `;
 
-      const result = await model.generateContent(prompt);
-      const response = await result.response;
-      quoteText = response.text();
-    } catch (err) {
-      console.error("Gemini Error:", err);
+      const result = await ai.models.generateContent({
+        model: "gemini-3-flash-preview",
+        contents: [{ parts: [{ text: prompt }] }]
+      });
+      aiQuote = result.text || "";
+    } catch (error) {
+      console.error("Gemini Error:", error);
+      aiQuote = "No pudimos generar una cotización mágica en este momento, pero nuestro equipo humano pronto se pondrá en contacto contigo.";
     }
   }
 
+  // Google Scripts Logging
   const googleScriptUrl = process.env.GOOGLE_SCRIPT_URL;
   if (googleScriptUrl) {
     try {
-      // Create a flattened list of all races
-      const allRaces = (people || []).flatMap((p: any) => p.races || []);
-      const uniqueRaces = Array.from(new Set(allRaces));
-
-      fetch(googleScriptUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          name, email, phone, country, city, runnersCount, companionsCount, 
-          rooms, nights, races: uniqueRaces, people, quoteText 
+      await fetch(googleScriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          runners,
+          nonRunners,
+          travelers,
+          aiQuote,
+          timestamp: new Date().toISOString()
         })
       });
     } catch (error) {
@@ -71,7 +64,5 @@ app.post("/api/quote", async (req, res) => {
     }
   }
 
-  res.json({ success: true, quoteText });
-});
-
-export default app;
+  return res.json({ quote: aiQuote });
+}

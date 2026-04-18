@@ -1,11 +1,7 @@
 import express from "express";
 import { createServer as createViteServer } from "vite";
 import path from "path";
-import { fileURLToPath } from "url";
 import { GoogleGenAI } from "@google/genai";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 async function startServer() {
   const app = express();
@@ -13,98 +9,73 @@ async function startServer() {
 
   app.use(express.json());
 
-  // API routes
+  // API endpoint for quotes
   app.post("/api/quote", async (req, res) => {
-    const { name, email, phone, country, city, runnersCount, companionsCount, rooms, nights, people, checkIn, checkOut } = req.body;
-    console.log(`Quote requested for ${name} (${email})`);
-    
-    // Generate quote via Gemini server-side
-    let quoteText = "Tu cotización está siendo procesada. Un curador te contactará pronto.";
-    
-    const raceSummary = (people || []).map((p: any, i: number) => 
-      `Persona ${i + 1} (${p.type === 'runner' ? 'Corredor' : 'Acompañante'}): ${p.type === 'runner' ? (p.races || []).join(", ") : 'Seguimiento y apoyo'}`
-    ).join("\n");
+    const { runners, nonRunners, travelers } = req.body;
 
+    let aiQuote = "";
     const apiKey = process.env.GEMINI_API_KEY;
     if (apiKey) {
       try {
-        const ai = new GoogleGenAI(apiKey);
-        const model = ai.getGenerativeModel({ model: "gemini-1.5-flash" });
+        const ai = new GoogleGenAI({ apiKey });
         
         const prompt = `
           Eres un curador de viajes de lujo para "Disney Run | Prime Experience 2027". Genera una COTIZACIÓN mágica y profesional en ESPAÑOL.
           
           Datos:
-          Nombre: ${name}
-          Email: ${email}
-          Teléfono: ${phone}
-          Grupo: ${runnersCount} corredores, ${companionsCount} acompañantes.
-          Estancia: ${nights} noches (${checkIn} al ${checkOut}).
-          Habitaciones: ${rooms}.
-          Participantes: ${raceSummary}
+          Corredores: ${runners}
+          Acompañantes: ${nonRunners}
+          Detalle: ${travelers.map((p: any, i: number) => 
+            `Persona ${i + 1} (${p.type === 'runner' ? 'Corredor' : 'Acompañante'}): ${p.type === 'runner' ? (p.races || []).join(", ") : 'Seguimiento y apoyo'}`
+          ).join("\n")}
           
-          Instrucciones:
-          1. Di hola de forma mágica.
-          2. Menciona el Disney's Grand Floridian Resort & Spa.
-          3. Dale un valor total aproximado (Base $800 + $400/noche/hab + Carreras: 5K $132, 10K $183, Half $264, Marathon $266, Goofy $520, Dopey $810).
-          4. Solo texto plano, sin markdown. Máximo 250 palabras.
+          Incluye:
+          1. Saludo cálido y temático.
+          2. Desglose de lo seleccionado.
+          3. Beneficios de hospedarse en el Grand Floridian durante el evento.
+          4. Un mensaje motivador.
+          5. Firma: Equipo Prime Experience.
         `;
 
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        quoteText = response.text();
-      } catch (err) {
-        console.error("Gemini Error:", err);
+        const result = await ai.models.generateContent({
+          model: "gemini-3-flash-preview",
+          contents: [{ parts: [{ text: prompt }] }]
+        });
+        aiQuote = result.text || "";
+      } catch (error) {
+        console.error("Gemini Error:", error);
+        aiQuote = "No pudimos generar una cotización mágica en este momento, pero nuestro equipo humano pronto se pondrá en contacto contigo.";
       }
     }
 
-    // Create a flattened list of all races for backward compatibility with the current GS
-    const allRaces = (people || []).flatMap((p: any) => p.races || []);
-    const uniqueRaces = Array.from(new Set(allRaces));
-
+    // Google Scripts Logging
     const googleScriptUrl = process.env.GOOGLE_SCRIPT_URL;
-    
     if (googleScriptUrl) {
       try {
-        fetch(googleScriptUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 
-            name, 
-            email, 
-            phone, 
-            country, 
-            city, 
-            runnersCount, 
-            companionsCount, 
-            rooms, 
-            nights, 
-            races: uniqueRaces,
-            people, 
-            quoteText 
+        await fetch(googleScriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            runners,
+            nonRunners,
+            travelers,
+            aiQuote,
+            timestamp: new Date().toISOString()
           })
-        }).catch(err => console.error("Google Script Error:", err));
+        });
       } catch (error) {
-        console.error("Error initiating Google Script call:", error);
+        console.error("Google Script Error:", error);
       }
     }
 
-    res.json({ 
-      success: true, 
-      message: "Quote request processed!",
-      quoteText
-    });
+    res.json({ quote: aiQuote });
   });
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
-      server: { 
-        middlewareMode: true,
-        host: '0.0.0.0',
-        port: 3000,
-        hmr: process.env.DISABLE_HMR !== 'true'
-      },
+      server: { middlewareMode: true },
       appType: "spa",
     });
     app.use(vite.middlewares);

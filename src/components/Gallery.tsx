@@ -1,22 +1,13 @@
 import { motion } from 'motion/react';
-import img1 from '../assets/rundisney-6.jpg';
-import img2 from '../assets/Walt-Disney-World-Marathon_Full_23006.webp';
-import img3 from '../assets/2025-runDisney-Kickoff-12-647x1024.webp';
-import img4 from '../assets/1-11.webp';
-import img5 from '../assets/walt-disney-marathon.jpg';
-import img6 from '../assets/alt_disney_marathon.png';
-import img7 from '../assets/Dopey_challenge_Disney_run.png';
-import img8 from '../assets/Goofy_challenge.png';
-
 const galleryImages = [
-  { url: img1, title: "Mágica Llegada" },
-  { url: img2, title: "Carrera por el Castillo" },
-  { url: img3, title: "Espíritu runDisney" },
-  { url: img4, title: "Momentos Épicos" },
-  { url: img5, title: "El Gran Desafío" },
-  { url: img6, title: "Maratón 2027" },
-  { url: img7, title: "Estatus Platino" },
-  { url: img8, title: "Doble Diversión" }
+  { url: '/assets/rundisney-6.jpg', title: "Mágica Llegada" },
+  { url: '/assets/Walt-Disney-World-Marathon_Full_23006.webp', title: "Carrera por el Castillo" },
+  { url: '/assets/2025-runDisney-Kickoff-12-647x1024.webp', title: "Espíritu runDisney" },
+  { url: '/assets/1-11.webp', title: "Momentos Épicos" },
+  { url: '/assets/walt-disney-marathon.jpg', title: "El Gran Desafío" },
+  { url: '/assets/alt_disney_marathon.png', title: "Maratón 2027" },
+  { url: '/assets/Dopey_challenge_Disney_run.png', title: "Estatus Platino" },
+  { url: '/assets/Goofy_challenge.png', title: "Doble Diversión" }
 ];
 
 export default function Gallery() {

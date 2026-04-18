@@ -1,8 +1,7 @@
 import { motion } from 'motion/react';
 import { useState, useEffect } from 'react';
-import primeLogo from '../assets/Prime_Logo.png';
-
 export default function Navbar() {
+  const primeLogo = '/assets/Prime_Logo.png';
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
