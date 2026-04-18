@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "QuoteRequest": {
+      "title": "Quote Request",
+      "description": "A request for a bespoke marathon itinerary quote.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Client's full name" },
+        "email": { "type": "string", "format": "email", "description": "Client's email address" },
+        "races": { "type": "array", "items": { "type": "string" }, "description": "List of selected races" },
+        "people": { "type": "string", "description": "Number of people" },
+        "nights": { "type": "string", "description": "Duration of stay" },
+        "quoteText": { "type": "string", "description": "The generated quote content" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of the request" }
+      },
+      "required": ["name", "email", "races", "people", "nights", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/quotes/{quoteId}": {
+      "schema": "QuoteRequest",
+      "description": "Collection of all marathon quote requests."
+    }
+  }
+}

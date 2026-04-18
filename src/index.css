@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif", serif;
+  --font-sans: "Manrope", sans-serif;
+  
+  --color-primary: #e30071;
+  --color-on-primary: #ffffff;
+  --color-secondary: #006782;
+  --color-on-background: #1a1a1a;
+  --color-on-surface-variant: #44474e;
+  --color-surface-container: #f3f3f3;
+  --color-surface-container-low: #f7f7f7;
+  --color-surface-container-high: #ebe6e6;
+  --color-surface-container-lowest: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-on-background bg-white antialiased;
+  }
+}
+
+.neon-glow-pink {
+  text-shadow: 0 0 15px rgba(227, 0, 113, 0.2);
+}
+
+.glass-panel {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.sparkle-accent {
+  position: relative;
+}
+
+.sparkle-accent::after {
+  content: '✦';
+  position: absolute;
+  top: -10px;
+  right: -15px;
+  font-size: 1.2rem;
+  color: #e30071;
+  opacity: 0.8;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
