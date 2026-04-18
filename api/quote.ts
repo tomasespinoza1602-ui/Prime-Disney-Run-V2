@@ -6,7 +6,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { runners, nonRunners, travelers } = req.body;
+  const {
+    runnersCount, companionsCount, people,
+    name, email, phone, country, city, rooms, checkIn, checkOut, nights
+  } = req.body;
+  const runners = runnersCount;
+  const nonRunners = companionsCount;
+  const travelers = people;
 
   let aiQuote = "";
   const apiKey = process.env.GEMINI_API_KEY;
@@ -33,7 +39,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       `;
 
       const result = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
+        model: "gemini-2.0-flash",
         contents: [{ parts: [{ text: prompt }] }]
       });
       aiQuote = result.text || "";
@@ -49,11 +55,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     try {
       await fetch(googleScriptUrl, {
         method: "POST",
-        mode: "no-cors",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          runners,
-          nonRunners,
+          name, email, phone, country, city,
+          runners, nonRunners, rooms, checkIn, checkOut, nights,
           travelers,
           aiQuote,
           timestamp: new Date().toISOString()

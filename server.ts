@@ -11,24 +11,30 @@ async function startServer() {
 
   // API endpoint for quotes
   app.post("/api/quote", async (req, res) => {
-    const { runners, nonRunners, travelers } = req.body;
+    const {
+      runnersCount, companionsCount, people,
+      name, email, phone, country, city, rooms, checkIn, checkOut, nights
+    } = req.body;
+    const runners = runnersCount;
+    const nonRunners = companionsCount;
+    const travelers = people;
 
     let aiQuote = "";
     const apiKey = process.env.GEMINI_API_KEY;
     if (apiKey) {
       try {
         const ai = new GoogleGenAI({ apiKey });
-        
+
         const prompt = `
           Eres un curador de viajes de lujo para "Disney Run | Prime Experience 2027". Genera una COTIZACIÓN mágica y profesional en ESPAÑOL.
-          
+
           Datos:
           Corredores: ${runners}
           Acompañantes: ${nonRunners}
-          Detalle: ${travelers.map((p: any, i: number) => 
+          Detalle: ${travelers.map((p: any, i: number) =>
             `Persona ${i + 1} (${p.type === 'runner' ? 'Corredor' : 'Acompañante'}): ${p.type === 'runner' ? (p.races || []).join(", ") : 'Seguimiento y apoyo'}`
           ).join("\n")}
-          
+
           Incluye:
           1. Saludo cálido y temático.
           2. Desglose de lo seleccionado.
@@ -38,7 +44,7 @@ async function startServer() {
         `;
 
         const result = await ai.models.generateContent({
-          model: "gemini-3-flash-preview",
+          model: "gemini-2.0-flash",
           contents: [{ parts: [{ text: prompt }] }]
         });
         aiQuote = result.text || "";
@@ -54,11 +60,10 @@ async function startServer() {
       try {
         await fetch(googleScriptUrl, {
           method: "POST",
-          mode: "no-cors",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            runners,
-            nonRunners,
+            name, email, phone, country, city,
+            runners, nonRunners, rooms, checkIn, checkOut, nights,
             travelers,
             aiQuote,
             timestamp: new Date().toISOString()
