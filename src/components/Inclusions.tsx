@@ -1,6 +1,5 @@
 import { Hotel, Trophy, Bus } from 'lucide-react';
 import { motion } from 'motion/react';
-import primeLogo from '../assets/Prime_Logo.png';
 
 const inclusions = [
   {
@@ -37,7 +36,7 @@ export default function Inclusions() {
           <img 
             alt="Prime" 
             className="h-24 w-auto mx-auto mb-6" 
-            src={primeLogo} 
+            src="/assets/Prime_Logo.png"
             referrerPolicy="no-referrer"
           />
           <h2 className="font-serif text-7xl mb-6 text-on-background tracking-tight">
