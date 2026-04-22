@@ -6,7 +6,7 @@ const races = [
     date: "7 de Enero, 2027",
     distance: "5 Kilómetros • Diversión Familiar",
     description: "Únete al fiel amigo de Mickey para una carrera por Epcot. Pura energía para toda la familia.",
-    image: '/assets/Disney_5k_2.png',
+    image: '/assets/race_5k.jpg',
     color: "text-secondary"
   },
   {
@@ -15,7 +15,7 @@ const races = [
     date: "8 de Enero, 2027",
     distance: "10 Kilómetros • Dúo Dinámico",
     description: "Doble diversión y doble travesura. Un recorrido escénico a través de los estudios con nuestra pareja de ardillas favorita.",
-    image: '/assets/Disney_10k.png',
+    image: '/assets/race_10k.jpg',
     color: "text-primary"
   },
   {
@@ -24,7 +24,7 @@ const races = [
     date: "9 de Enero, 2027",
     distance: "21 Kilómetros • Camino Real",
     description: "Una carrera majestuosa organizada por Donald y Daisy. Cruza por el Castillo de Cenicienta en esta travesía clásica.",
-    image: '/assets/Disney_half_marathon.png',
+    image: '/assets/race_half.jpg',
     color: "text-secondary"
   },
   {
@@ -33,7 +33,7 @@ const races = [
     date: "10 de Enero, 2027",
     distance: "42 Kilómetros • El Clásico",
     description: "El evento principal con Mickey y Minnie. 42 km a través de los cuatro parques en la carrera más mágica del mundo.",
-    image: '/assets/alt_disney_marathon.png',
+    image: '/assets/race_marathon.jpg',
     color: "text-primary"
   },
   {
@@ -42,7 +42,7 @@ const races = [
     date: "9 y 10 de Enero, 2027",
     distance: "63.2 Kilómetros • Doble Diversión",
     description: "Vuélvete un poco loco. Completa el medio maratón y el maratón en días consecutivos para obtener este prestigioso honor.",
-    image: '/assets/Goofy_challenge.png',
+    image: '/assets/race_goofy.jpg',
     color: "text-secondary"
   },
   {
@@ -51,7 +51,7 @@ const races = [
     date: "7 al 10 de Enero, 2027",
     distance: "78.2 Kilómetros • Estatus Platino",
     description: "El pináculo de runDisney. Cuatro días, seis medallas y una vida de orgullo organizada por el propio Dopey.",
-    image: '/assets/Dopey_challenge_Disney_run.png',
+    image: '/assets/race_dopey.jpg',
     color: "text-primary",
     ultimate: true
   }

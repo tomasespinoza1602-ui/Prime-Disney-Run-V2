@@ -2,11 +2,11 @@ import { Hotel, Trophy, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useState, useEffect } from 'react';
 const hotelImages = [
-  '/assets/hotel.png',
-  '/assets/habitacion.png',
-  '/assets/piscina_hotel.png',
-  '/assets/2025-runDisney-Kickoff-12-647x1024.webp',
-  '/assets/walt-disney-marathon.jpg'
+  '/assets/hotel_exterior.jpg',
+  '/assets/hotel.jpg',
+  '/assets/habitacion.jpg',
+  '/assets/piscina_hotel.jpg',
+  '/assets/hotel_pool2.jpg'
 ];
 
 export default function PackageDetails() {

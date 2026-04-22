@@ -1,13 +1,13 @@
 import { motion } from 'motion/react';
 const galleryImages = [
-  { url: '/assets/rundisney-6.jpg', title: "Mágica Llegada" },
-  { url: '/assets/Walt-Disney-World-Marathon_Full_23006.webp', title: "Carrera por el Castillo" },
-  { url: '/assets/2025-runDisney-Kickoff-12-647x1024.webp', title: "Espíritu runDisney" },
-  { url: '/assets/1-11.webp', title: "Momentos Épicos" },
-  { url: '/assets/walt-disney-marathon.jpg', title: "El Gran Desafío" },
-  { url: '/assets/alt_disney_marathon.png', title: "Maratón 2027" },
-  { url: '/assets/Dopey_challenge_Disney_run.png', title: "Estatus Platino" },
-  { url: '/assets/Goofy_challenge.png', title: "Doble Diversión" }
+  { url: '/assets/gallery_runners1.jpg', title: "Mágica Llegada" },
+  { url: '/assets/gallery_runners2.jpg', title: "Carrera por el Castillo" },
+  { url: '/assets/gallery_runners3.jpg', title: "Espíritu runDisney" },
+  { url: '/assets/gallery_runners4.jpg', title: "Momentos Épicos" },
+  { url: '/assets/gallery_runners5.jpg', title: "El Gran Desafío" },
+  { url: '/assets/walt-disney-marathon.jpg', title: "Maratón 2027" },
+  { url: '/assets/rundisney-6.jpg', title: "Estatus Platino" },
+  { url: '/assets/portada_disney_run.jpg', title: "La Magia Comienza" }
 ];
 
 export default function Gallery() {
